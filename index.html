@@ -1,1 +1,610 @@
-This is 2026Q4 Branch.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxe Living | Home Interior Design</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #faf8f4;
+    color: #29251f;
+}
+
+header {
+    background: #29251f;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c9a477;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c9a477;
+}
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+    background:
+        linear-gradient(rgba(25,22,18,0.65), rgba(25,22,18,0.65)),
+        url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #dfbd91;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #eee5d9;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #b99165;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #92714d;
+}
+
+.section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #30291f;
+}
+
+.section-title p {
+    color: #777066;
+    line-height: 1.7;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e9e1d5;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.service-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #777066;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.gallery {
+    background: #eee9df;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    background: white;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: 0.4s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item h3 {
+    padding: 18px;
+    font-size: 18px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.about h2 {
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #777066;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.packages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.package-card {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #e5dccf;
+}
+
+.package-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.package-card .price {
+    color: #a57d50;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.package-card p {
+    color: #777066;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.contact {
+    background: #29251f;
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #d5cbbd;
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    display: grid;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#formMessage {
+    color: #dfbd91;
+    margin-top: 15px;
+}
+
+footer {
+    background: #1b1916;
+    color: #c8beb1;
+    padding: 25px 8%;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .services,
+    .gallery-grid,
+    .packages,
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .about img {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LUXE <span>LIVING</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <h1>Beautiful Spaces. <span>Inspired Living.</span></h1>
+
+        <p>
+            Transform your house into a beautiful home with
+            thoughtfully designed interiors, elegant furniture
+            and personalized spaces that reflect your lifestyle.
+        </p>
+
+        <a href="#contact" class="btn">Book a Free Consultation</a>
+
+    </div>
+</section>
+
+<section class="section" id="services">
+
+    <div class="section-title">
+        <h2>Our Interior Design Services</h2>
+        <p>Creative solutions for every corner of your home.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="service-icon">🛋️</div>
+            <h3>Living Room Design</h3>
+            <p>
+                Elegant living spaces with stylish furniture,
+                beautiful lighting and comfortable layouts.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🛏️</div>
+            <h3>Bedroom Interiors</h3>
+            <p>
+                Create peaceful bedrooms with customized wardrobes,
+                modern finishes and relaxing colour combinations.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🍽️</div>
+            <h3>Modular Kitchens</h3>
+            <p>
+                Smart kitchen designs with premium cabinets,
+                organized storage and functional layouts.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚿</div>
+            <h3>Bathroom Design</h3>
+            <p>
+                Modern bathroom interiors with elegant fittings,
+                stylish tiles and premium finishes.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚪</div>
+            <h3>Custom Furniture</h3>
+            <p>
+                Personalized furniture solutions designed to
+                maximize comfort, beauty and functionality.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💡</div>
+            <h3>Lighting Design</h3>
+            <p>
+                Enhance your interiors with thoughtfully planned
+                lighting, decorative fixtures and ambient effects.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section gallery" id="gallery">
+
+    <div class="section-title">
+        <h2>Our Design Inspiration</h2>
+        <p>Explore elegant interiors designed for modern living.</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Luxury living room">
+            <h3>Luxury Living Room</h3>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Modern home interior">
+            <h3>Modern Home Interiors</h3>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Contemporary interior">
+            <h3>Contemporary Design</h3>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Elegant living space">
+            <h3>Elegant Living Spaces</h3>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Premium bedroom">
+            <h3>Premium Bedroom</h3>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Luxury home">
+            <h3>Luxury Home Design</h3>
+        </div>
+
+    </div>
+</section>
+
+<section class="section about" id="about">
+
+    <div>
+        <h2>Designing Homes That Tell Your Story</h2>
+
+        <p>
+            Welcome to Luxe Living, a fictional interior design
+            studio created for this demonstration website.
+        </p>
+
+        <p>
+            We believe that every home deserves a unique identity.
+            Our design approach combines creativity, comfort,
+            functionality and timeless elegance.
+        </p>
+
+        <p>
+            From initial concepts to final styling, our goal is
+            to create beautiful spaces that make everyday living
+            more enjoyable.
+        </p>
+
+        <a href="#contact" class="btn">Let's Design Together</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85"
+         alt="Beautiful modern home interior">
+
+</section>
+
+<section class="section" id="packages">
+
+    <div class="section-title">
+        <h2>Interior Design Packages</h2>
+        <p>Flexible design concepts for different home requirements.</p>
+    </div>
+
+    <div class="packages">
+
+        <div class="package-card">
+            <h3>Essential</h3>
+            <div class="price">₹2.5 Lakh*</div>
+            <p>
+                Basic design consultation<br>
+                Colour selection<br>
+                Space planning<br>
+                Design concepts
+            </p>
+            <a href="#contact" class="btn">Enquire Now</a>
+        </div>
+
+        <div class="package-card">
+            <h3>Premium</h3>
+            <div class="price">₹5 Lakh*</div>
+            <p>
+                Complete interior planning<br>
+                Modular furniture concepts<br>
+                Lighting design<br>
+                Material selection
+            </p>
+            <a href="#contact" class="btn">Enquire Now</a>
+        </div>
+
+        <div class="package-card">
+            <h3>Luxury</h3>
+            <div class="price">₹8 Lakh*</div>
+            <p>
+                Customized interior concepts<br>
+                Premium finishes<br>
+                Furniture planning<br>
+                Detailed design support
+            </p>
+            <a href="#contact" class="btn">Enquire Now</a>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;color:#777066;margin-top:20px;font-size:12px;">
+        *Illustrative demonstration prices only. Actual costs depend on project scope.
+    </p>
+
+</section>
+
+<section class="section contact" id="contact">
+
+    <h2>Let's Create Your Dream Home</h2>
+
+    <p>
+        Tell us about your dream space. We would love to hear
+        about your interior design ideas.
+    </p>
+
+    <form class="contact-form" id="contactForm">
+
+        <input type="text" placeholder="Your Full Name" required>
+
+        <input type="email" placeholder="Your Email Address" required>
+
+        <input type="tel" placeholder="Your Phone Number">
+
+        <select required>
+            <option value="">Select Your Interior Requirement</option>
+            <option>Living Room</option>
+            <option>Bedroom</option>
+            <option>Modular Kitchen</option>
+            <option>Complete Home Interiors</option>
+            <option>Commercial Interiors</option>
+        </select>
+
+        <textarea placeholder="Tell us about your project"></textarea>
+
+        <button type="submit" class="btn">Submit Enquiry</button>
+
+    </form>
+
+    <p id="formMessage"></p>
+
+</section>
+
+<footer>
+
+    <p>© 2026 Luxe Living Interiors. All Rights Reserved.</p>
+
+    <p>Designed for Beautiful Living.</p>
+
+</footer>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+        "Thank you! Your demo enquiry has been submitted successfully.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
